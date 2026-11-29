@@ -1,5 +1,3 @@
-//Last Solved on: 28 Nov, 2026, Saturday
-//Last Solved in: 30 minutes
 class Solution {
 public:
     int minCostConnectPoints(vector<vector<int>>& points) {
@@ -35,10 +33,3 @@ public:
         return min_cost;
     }
 };
-
-//Prim's Algo:
-//Start with a node/vertex (0) and compare it's distance with all other nodes
-//Add that node in the tree (visited[node] = true) and calculate the total cost of the tree
-//Then compare the cost of the tree to all other nodes that are not in the tree (visited[node] == false)
-//Keep moving from one node with the minimum distance to the other nodes with the next min dist.
-//No cycles, only min cost
