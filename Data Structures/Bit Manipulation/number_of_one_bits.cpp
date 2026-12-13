@@ -9,7 +9,7 @@ public:
         while(n){
             n &= (n - 1);
             res++;
-        }
+        }cou
         return res;
     }
 };
