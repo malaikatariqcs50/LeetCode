@@ -1,20 +1,24 @@
+//Last Solved in: 10 minutes
+
 class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
-        unordered_map<string, int> mp;
-        vector<vector<string>> anagrams;
-        int count = 0;
+        unordered_map<string, int> map;
+        int j = -1;
+        vector<vector<string>> v;
+
         for (int i = 0; i < strs.size(); i++) {
-            string sorted = strs[i];
-            sort(sorted.begin(), sorted.end());
-            if (mp.count(sorted)) {
-                anagrams[mp[sorted]].push_back(strs[i]);
+            string word = strs[i];
+            sort(word.begin(), word.end());
+
+            if (map.find(word) != map.end()) {
+                v[map[word]].push_back(strs[i]);
             } else {
-                mp[sorted] = count;
-                anagrams.push_back({strs[i]});
-                count++;
+                j++;
+                map[word] = j;
+                v.push_back({strs[i]});
             }
         }
-        return anagrams;
+        return v;
     }
 };
